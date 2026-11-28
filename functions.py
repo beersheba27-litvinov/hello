@@ -1,72 +1,64 @@
-from collections.abc import Callable, Sequence
-from typing import cast
+from functools import reduce
 
 
-def _merge[T, K](list1: list[T], list2: list[T], key: Callable[[T], T | K]) -> list[T]:
-    i: int = 0
-    j: int = 0
-    len1 = len(list1)
-    len2 = len(list2)
-    result: list[T] = []
+def _update_accum(acc: tuple[int, int, int], num: int) -> tuple[int, int, int]:
+    minimal, maximal, sum = acc
 
-    while i < len1 and j < len2:
-        if key(list1[i]) > key(list2[j]):  # pyright: ignore[reportOperatorIssue]
-            result.append(list2[j])
-            j += 1
-        else:
-            result.append(list1[i])
-            i += 1
+    return min(minimal, num), max(maximal, num), sum + num
 
-    result.extend(list1[i:])
-    result.extend(list2[j:])
+
+def minMaxAvg(numbers: list[int]) -> dict[str, int]:
+    """
+    returns dictionary with minimal, maximal and rounded to int avg values
+    that is dictionary with three pairs if list isn't empty and with no pairs otherwise
+    additional requirement: to use function "reduce" (from functools import reduce)
+    """
+
+    result: dict[str, int] = {}
+    length = len(numbers)
+    if length:
+        minimal, maximal, sum = reduce(
+            _update_accum,
+            numbers,
+            (numbers[0], numbers[0], 0),
+        )
+        result["minimal"] = minimal
+        result["maximal"] = maximal
+        result["avg"] = round(sum / length)
 
     return result
 
 
-def _merge_pairs[T, K](
-    sorted_sublists: list[list[T]], key: Callable[[T], T | K]
-) -> list[list[T]]:
-    merged_sublists = [
-        _merge(sorted_sublists[i], sorted_sublists[i + 1], key)
-        for i in range(0, len(sorted_sublists) - 1, 2)
-    ]
-
-    if len(sorted_sublists) % 2 == 1:
-        merged_sublists.append(sorted_sublists[-1])
-
-    return merged_sublists
-
-
-def my_sorted[T, K](
-    items: Sequence[T], /, *, key: Callable[[T], T | K] | None = None
-) -> list[T]:
+def get_occurrences_counts(strings: list[str]) -> list[str]:
     """
-    returns sorted by key list
-    implementation according the following algorithm:
-    1. Creating list of already sorted by key parts from "items"
-      (no additional sorting is required)
-    2. Merge of all parts from the created above list
-
+    returns list of ordered strings
+    each output string should have the following structure
+    <string from the input list>=><occurrencies count>
+    The output list should be sorted by two criteria:
+      descending order of counts and ascending order of strings themselves
+      example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
+      the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
-    result: list[T] = []
 
-    if len(items) > 0:
-        sorted_sublists: list[list[T]] = []
 
-        if key is None:
-            key = lambda item: item
+def get_counts_strings(strings: list[str]) -> dict[int, list[str]]:
+    """
+    returns dictionary with an occurrence count as a key and sorted list of
+      strings with the count
+    example:  input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"],
+    output dict is {3:["lmn"], 2:["y"], 1:["a","ab","vs"]}
+    """
 
-        start = 0
 
-        for i in range(1, len(items)):
-            if key(items[i - 1]) > key(items[i]):  # pyright: ignore[reportOperatorIssue]
-                sorted_sublists.append(cast(list[T], items[start:i]))
-                start = i
-        sorted_sublists.append(cast(list[T], items[start:]))
-
-        while len(sorted_sublists) > 1:
-            sorted_sublists = _merge_pairs(sorted_sublists, key)
-
-        result = sorted_sublists[0]
-
-    return result
+def update_with_first_removing[K, V](
+    cache: dict[K, V], entry: tuple[K, V], limit: int
+) -> None:
+    """
+    if "cache" dictionary already has a key-value pair with first item of a given "entry" as the key
+    the key-value pair will be updated with second item of the entry
+    if "cache" dictionary doesn't have a such key-value pair the given "entry" should be added.
+    But if the adding new pair will exeed a "limit" the first pair (isertion order) should be deleted
+    Example: "cache" - {"a":10, "b":20, "c":30} update_with_first_removing(cache, ("a", 40),3) will update pair with key "a"
+    and cache will be {"a":40, "b":20, "c":30}; update_with_first_removing(cache, ("d", 40),3) will add new pair,but
+    remove the first one, so cache will be { "b":20, "c":30, "d":40}
+    """
