@@ -39,6 +39,26 @@ def get_occurrences_counts(strings: list[str]) -> list[str]:
       example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
       the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
+    result: list[str] = []
+
+    stat: dict[str, int] = {}
+    for string in strings:
+        stat[string] = stat.setdefault(string, 0) + 1
+
+    stat_reversed: dict[int, list[str]] = {}
+    for string, quantity in stat.items():
+        stat_reversed.setdefault(quantity, []).append(string)
+
+    stat_reversed_sorted = {
+        quantity: sorted(stat_reversed[quantity])
+        for quantity in sorted(stat_reversed.keys(), key=lambda quantity: -quantity)
+    }
+
+    for quantity, strings_array in stat_reversed_sorted.items():
+        for string in strings_array:
+            result.append(f"{string}=>{quantity}")
+
+    return result
 
 
 def get_counts_strings(strings: list[str]) -> dict[int, list[str]]:
