@@ -29,6 +29,13 @@ def minMaxAvg(numbers: list[int]) -> dict[str, int]:
     return result
 
 
+def _combine_occurrences_list(accum: list[str], item: tuple[int, list[str]]):
+    quantity, strings_list = item
+    for string in strings_list:
+        accum.append(f"{string}=>{quantity}")
+    return accum
+
+
 def get_occurrences_counts(strings: list[str]) -> list[str]:
     """
     returns list of ordered strings
@@ -39,26 +46,9 @@ def get_occurrences_counts(strings: list[str]) -> list[str]:
       example: input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
       the output list is ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
     """
-    result: list[str] = []
 
-    stat: dict[str, int] = {}
-    for string in strings:
-        stat[string] = stat.setdefault(string, 0) + 1
-
-    stat_reversed: dict[int, list[str]] = {}
-    for string, quantity in stat.items():
-        stat_reversed.setdefault(quantity, []).append(string)
-
-    stat_reversed_sorted = {
-        quantity: sorted(stat_reversed[quantity])
-        for quantity in sorted(stat_reversed.keys(), key=lambda quantity: -quantity)
-    }
-
-    for quantity, strings_array in stat_reversed_sorted.items():
-        for string in strings_array:
-            result.append(f"{string}=>{quantity}")
-
-    return result
+    counts_string = get_counts_strings(strings)
+    return reduce(_combine_occurrences_list, counts_string.items(), [])
 
 
 def get_counts_strings(strings: list[str]) -> dict[int, list[str]]:
@@ -68,6 +58,19 @@ def get_counts_strings(strings: list[str]) -> dict[int, list[str]]:
     example:  input list is ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"],
     output dict is {3:["lmn"], 2:["y"], 1:["a","ab","vs"]}
     """
+
+    stat: dict[str, int] = {}
+    for string in strings:
+        stat[string] = stat.setdefault(string, 0) + 1
+
+    stat_reversed: dict[int, list[str]] = {}
+    for string, quantity in stat.items():
+        stat_reversed.setdefault(quantity, []).append(string)
+
+    return {
+        quantity: sorted(stat_reversed[quantity])
+        for quantity in sorted(stat_reversed.keys(), key=lambda quantity: -quantity)
+    }
 
 
 def update_with_first_removing[K, V](
