@@ -29,7 +29,9 @@ def minMaxAvg(numbers: list[int]) -> dict[str, int]:
     return result
 
 
-def _combine_occurrences_list(accum: list[str], item: tuple[int, list[str]]):
+def _combine_occurrences_list(
+    accum: list[str], item: tuple[int, list[str]]
+) -> list[str]:
     quantity, strings_list = item
     for string in strings_list:
         accum.append(f"{string}=>{quantity}")
