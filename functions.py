@@ -1,4 +1,5 @@
 from functools import reduce
+from itertools import islice
 
 
 def _update_accum(acc: tuple[int, int, int], num: int) -> tuple[int, int, int]:
@@ -87,3 +88,7 @@ def update_with_first_removing[K, V](
     and cache will be {"a":40, "b":20, "c":30}; update_with_first_removing(cache, ("d", 40),3) will add new pair,but
     remove the first one, so cache will be { "b":20, "c":30, "d":40}
     """
+    key, value = entry
+    cache[key] = value
+    while len(cache) > limit:
+        del cache[list(islice(cache, 1))[0]]
