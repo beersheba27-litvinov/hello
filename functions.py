@@ -9,7 +9,14 @@ def cipher_shift(plain_text: str, shift: int) -> str:
       that is 126 + 1 = 32…And if shift is a negative number and 32 + (-1) = 126
     returns string with the right shifted codes with cycling
     """
-    return "not implemented"
+    ascii_minimal = 32
+    ascii_maximal = 126
+    divisor = ascii_maximal - ascii_minimal + 1
+
+    result: str = ""
+    for symbol in plain_text:
+        result += chr((ord(symbol) - ascii_minimal + shift) % divisor + ascii_minimal)
+    return result
 
 
 def decipher_shift(cipher_text: str, shift: int) -> str:
@@ -23,4 +30,4 @@ def decipher_shift(cipher_text: str, shift: int) -> str:
       that is 32 - 1 = 126…And if shift is a negative number and 126 - ( -1) = 32
     returns string with the right shifted codes with cycling
     """
-    return "not implemented"
+    return cipher_shift(cipher_text, -shift)
