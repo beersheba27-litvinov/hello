@@ -1,90 +1,26 @@
-from functions import (
-    get_counts_strings,
-    get_occurrences_counts,
-    minMaxAvg,
-    update_with_first_removing,
-)
+from functions import cipher_shift, decipher_shift
 from unittest_print import print_results, print_test
 
-empty_list: list[int] = []
-empty_list_expected_result: dict[str, int] = {}
-numbers: list[int] = [3, -2, 10, 4]
-numbers_expected_result: dict[str, int] = {"minimal": -2, "maximal": 10, "avg": 4}
-
-strings: list[str] = ["lmn", "vs", "y", "y", "ab", "a", "lmn", "lmn"]
-strings_expected_result: list[str] = ["lmn=>3", "y=>2", "a=>1", "ab=>1", "vs=>1"]
-strings_expected_dict: dict[int, list[str]] = {
-    3: ["lmn"],
-    2: ["y"],
-    1: ["a", "ab", "vs"],
-}
-empty_strings: list[str] = []
-empty_strings_expected_result: list[str] = []
-empty_strings_expected_dict: dict[int, list[str]] = {}
-
-cache_expected_update: list[tuple[str, int]] = [("a", 40), ("b", 20), ("c", 30)]
-cache_expected_new: list[tuple[str, int]] = [("b", 20), ("c", 30), ("d", 40)]
-cache_expected_under_limit: list[tuple[str, int]] = [("a", 10), ("b", 20), ("c", 30)]
-
-
+text = "Hello World!"
+text_cipher_1 = 'Ifmmp!Xpsme"'
+text_cipher_neg_1 = "Gdkkn~Vnqkc "
+text_1000 = "H"
+text_cipher_1000 = "z"
+print_test(f"cipher by shift on 1 of {text}", text_cipher_1, cipher_shift(text, 1))
 print_test(
-    f"minMaxAvg({empty_list})",
-    empty_list_expected_result,
-    minMaxAvg(empty_list),
+    f"cipher by shift on -1 of {text}", text_cipher_neg_1, cipher_shift(text, -1)
 )
-
 print_test(
-    f"minMaxAvg({numbers}), avg 3.75 is rounded to 4",
-    numbers_expected_result,
-    minMaxAvg(numbers),
+    f"cipher by shift on 1000 of {text_1000}",
+    text_cipher_1000,
+    cipher_shift(text_1000, 1000),
 )
-
 print_test(
-    f"get_occurrences_counts({strings})",
-    strings_expected_result,
-    get_occurrences_counts(strings),
+    f"decipher by shift 1 of {text_cipher_1} ", text, decipher_shift(text_cipher_1, 1)
 )
-
 print_test(
-    f"get_occurrences_counts({empty_strings})",
-    empty_strings_expected_result,
-    get_occurrences_counts(empty_strings),
+    f"decipher by shift on -1 of {text_cipher_neg_1}",
+    text,
+    decipher_shift(text_cipher_neg_1, -1),
 )
-
-print_test(
-    f"get_counts_strings({strings})",
-    strings_expected_dict,
-    get_counts_strings(strings),
-)
-
-print_test(
-    f"get_counts_strings({empty_strings})",
-    empty_strings_expected_dict,
-    get_counts_strings(empty_strings),
-)
-
-cache: dict[str, int] = {"a": 10, "b": 20, "c": 30}
-update_with_first_removing(cache, ("a", 40), 3)
-print_test(
-    'update_with_first_removing({"a": 10, "b": 20, "c": 30}, ("a", 40), 3)',
-    cache_expected_update,
-    list(cache.items()),
-)
-
-cache = {"a": 10, "b": 20, "c": 30}
-update_with_first_removing(cache, ("d", 40), 3)
-print_test(
-    'update_with_first_removing({"a": 10, "b": 20, "c": 30}, ("d", 40), 3)',
-    cache_expected_new,
-    list(cache.items()),
-)
-
-cache = {"a": 10, "b": 20}
-update_with_first_removing(cache, ("c", 30), 3)
-print_test(
-    'update_with_first_removing({"a": 10, "b": 20}, ("c", 30), 3)',
-    cache_expected_under_limit,
-    list(cache.items()),
-)
-
 print_results()
