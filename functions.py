@@ -6,7 +6,7 @@ def ip_octet_pattern() -> str:
     returns pattern-regex for checking match of IPv4 octet
     number from 0 to 255
     """
-    return ""
+    return r"[1-9]?[0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]"
 
 
 def is_ip_octet(ip_octet: str) -> bool:
