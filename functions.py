@@ -46,7 +46,7 @@ def mobile_israel_pattern() -> str:
     0597334455
 
     """
-    return ""
+    return r"(\+972-|0)5[0-9]-?[0-9]{7}"
 
 
 def is_mobile_israel(phone_number: str) -> bool:
