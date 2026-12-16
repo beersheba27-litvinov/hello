@@ -22,7 +22,8 @@ def ipv4_pattern() -> str:
     255.255.255.0
     100.199.0.0
     """
-    return ""
+    octet = f"({ip_octet_pattern()})"
+    return rf"({octet}\.){{3}}{octet}"
 
 
 def is_ipv4(ip_address: str) -> bool:
