@@ -14,6 +14,7 @@ octets_invalid = [
     "1.",
     "0111",
     "1110",
+    "۹",
 ]
 ip_addresses_valid = ["0.0.0.0", "1.10.125.200", "255.255.255.0", "100.199.0.0"]
 ip_addresses_invalid = [
