@@ -1,3 +1,7 @@
+OPERAND = r"-?(?:\d+(?:\.\d+)?|[a-zA-Z_]\w*)"
+OPERATOR = r"\*\*|//|\+|-|\*|/|%"
+
+
 def _is_balanced(expr: str) -> bool:
     counter = 0
     i = 0
