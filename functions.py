@@ -1,5 +1,11 @@
+import re
+
 OPERAND = r"-?(?:\d+(?:\.\d+)?|[a-zA-Z_]\w*)"
-OPERATOR = r"\*\*|//|\+|-|\*|/|%"
+OPERATOR = r"(?:\*\*|//|\+|-|\*|/|%)"
+FRAMED_OPERAND = rf"[(\s]*{OPERAND}[)\s]*"
+
+OPERAND_PATTERN = re.compile(rf"(?<!\w){OPERAND}")
+EXPRESSION_PATTERN = re.compile(rf"{FRAMED_OPERAND}(?:{OPERATOR}{FRAMED_OPERAND})*")
 
 
 def _is_balanced(expr: str) -> bool:
