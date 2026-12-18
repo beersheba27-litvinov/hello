@@ -41,5 +41,10 @@ def validate_expr(expr: str) -> tuple[str, list[str], list[str]] | None:
      - sign '-' should be linked part of operand with no a space
      - an operator may reside only between two operands
     """
-    print(expr, _is_balanced(expr))
-    return ("", [], [])
+    result = None
+    if _is_balanced(expr) and EXPRESSION_PATTERN.fullmatch(expr):
+        clean = re.sub(r"[\s()]", "", expr)
+        operands = OPERAND_PATTERN.findall(clean)
+        operators = OPERAND_PATTERN.split(clean)
+        result = (clean, operands, operators)
+    return result
