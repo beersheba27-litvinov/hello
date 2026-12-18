@@ -1,3 +1,15 @@
+def _is_balanced(expr: str) -> bool:
+    counter = 0
+    i = 0
+    while counter >= 0 and i < len(expr):
+        if expr[i] == "(":
+            counter += 1
+        elif expr[i] == ")":
+            counter -= 1
+        i += 1
+    return counter == 0
+
+
 def validate_expr(expr: str) -> tuple[str, list[str], list[str]] | None:
     """
     'expr' - string with arithmetic Python expression (no function calls inside an expression)
@@ -19,4 +31,5 @@ def validate_expr(expr: str) -> tuple[str, list[str], list[str]] | None:
      - sign '-' should be linked part of operand with no a space
      - an operator may reside only between two operands
     """
+    print(expr, _is_balanced(expr))
     return ("", [], [])
